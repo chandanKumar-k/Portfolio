@@ -1,0 +1,11 @@
+# The standalone release must survive checkout on Windows byte for byte.
+/index.html -text
+*.pdf binary
+*.webp binary
+*.svg text eol=lf
+*.tsx text eol=lf
+*.ts text eol=lf
+*.css text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+/source/**/*.html text eol=lf
