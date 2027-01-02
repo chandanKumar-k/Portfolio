@@ -41,7 +41,7 @@ export const projects = [
     description:
       'Handles simultaneous seat reservations and moves people off the waitlist as seats open.',
     detail:
-      'A database transaction locks the event while a reservation is checked. A PostgreSQL test sent 50 requests for the last seat. One succeeded and 49 joined the waitlist.',
+      'A database transaction locks the event while a reservation is checked. Try sending 50 requests for the last seat, then cancel the winning ticket.',
   },
   {
     id: 'drive',
@@ -273,7 +273,12 @@ export function Demo({ index, close }: { index: number; close: () => void }) {
         <div className="flex items-center gap-4 justify-between">
           <h2 id="demo-title">{p.title}</h2>
           {ride && (
-            <a className="plain fullRide" href={simulator} target="_blank" rel="noreferrer">
+            <a
+              className="plain fullRide"
+              href={simulator}
+              target="_blank"
+              rel="noreferrer"
+            >
               <AppWindow aria-hidden="true" /> Open in new tab
             </a>
           )}
@@ -296,7 +301,9 @@ export function Demo({ index, close }: { index: number; close: () => void }) {
         )}
         <div className="demoBottom">
           <span className="fine">
-            {ride ? 'Dijkstra routing · Hungarian matching' : 'Interactive example'}
+            {ride
+              ? 'Dijkstra routing · Hungarian matching'
+              : 'Interactive example'}
           </span>
           <a
             className="source"
